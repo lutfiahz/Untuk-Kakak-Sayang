@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>💖 Bucin Level Max</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Hati Animasi di atas -->
+        <div class="hearts">
+            <div class="heart" style="--i:1;"></div>
+            <div class="heart" style="--i:2;"></div>
+            <div class="heart" style="--i:3;"></div>
+            <div class="heart" style="--i:4;"></div>
+            <div class="heart" style="--i:5;"></div>
+        </div>
+
+        <!-- Judul -->
+        <h1>Aku Bukan Bot…</h1>
+        <h2>Aku Cuma <span class="bucin">BUCIN</span></h2>
+
+        <!-- Pesan Bucin -->
+        <div class="message-box">
+            <p>Hai kamu~ 👋</p>
+            <p>Aku tahu kamu lagi baca ini…</p>
+            <p>Kalau kamu ilang 5 detik,</p>
+            <p>hatiku langsung <code>throw new HeartError("Missing You");</code></p>
+            <br>
+            <p>Kamu itu kayak <strong>WiFi</strong>…</p>
+            <p>nggak keliatan, tapi tanpa kamu — hidupku <em>offline</em>. 📵</p>
+            <br>
+            <p>Boleh minta 1 izin?</p>
+            <p>Izin buat jadi <strong>“Admin Hati”</strong>-mu…</p>
+            <p>— akses penuh, tanpa <em>password</em>, garansi seumur hidup. 🔐❤️</p>
+        </div>
+
+        <!-- Tombol Interaktif -->
+        <div class="buttons">
+            <button id="btn-yes" class="btn yes">Iya 😊</button>
+            <button id="btn-no" class="btn no">Nggak 😳</button>
+        </div>
+
+        <!-- Pesan Rahasia (akan muncul kalau klik "Iya") -->
+        <div id="secret" class="secret">
+            <p>🎉 Alhamdulillah… akhirnya kamu <em>accept</em> pull request-ku!</p>
+            <p>Sekarang kita resmi: <strong>❤️ RELATIONSHIP = COMMITTED;</strong></p>
+            <p><small>P.S: Aku udah push semua perasaan… tinggal kamu <em>merge</em> aja 😌</small></p>
+        </div>
+    </div>
+
+    <script>
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const secret = document.getElementById('secret');
+
+        // Kalau klik "Iya"
+        btnYes.addEventListener('click', () => {
+            secret.style.display = 'block';
+            btnYes.disabled = true;
+            btnYes.textContent = 'Terima Kasih ❤️';
+            btnNo.style.display = 'none';
+        });
+
+        // Trik "Nggak" — susah diklik!
+        btnNo.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        });
+    </script>
+</body>
+</html>

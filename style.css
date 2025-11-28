@@ -1,0 +1,205 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #333;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    max-width: 600px;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #d6336c;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.bucin {
+    color: #e74c3c;
+    font-weight: 700;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.message-box {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 8px 20px rgba(231, 76, 60, 0.2);
+    line-height: 1.7;
+}
+
+.message-box p {
+    margin: 10px 0;
+}
+
+code {
+    background: #ffebee;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    color: #c62828;
+}
+
+strong {
+    color: #e74c3c;
+}
+
+em {
+    font-style: italic;
+}
+
+/* Tombol */
+.buttons {
+    margin: 25px 0;
+    position: relative;
+}
+
+.btn {
+    padding: 12px 30px;
+    margin: 0 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.yes {
+    background: #e74c3c;
+    color: white;
+}
+
+.yes:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+.no {
+    background: #95a5a6;
+    color: white;
+    position: relative;
+}
+
+.no:hover {
+    background: #7f8c8d;
+}
+
+/* Secret message */
+.secret {
+    display: none;
+    background: #fff9c4;
+    border-left: 5px solid #fdd835;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animasi Hati Terbang */
+.hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    top: -20px;
+    width: 20px;
+    height: 20px;
+    background: #e74c3c;
+    transform: rotate(45deg);
+    animation: float 10s infinite linear;
+    opacity: 0;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #e74c3c;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: -10px;
+}
+
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.heart:nth-child(2) { left: 30%; animation-delay: 2s; }
+.heart:nth-child(3) { left: 50%; animation-delay: 4s; }
+.heart:nth-child(4) { left: 70%; animation-delay: 1s; }
+.heart:nth-child(5) { left: 90%; animation-delay: 3s; }
+
+@keyframes float {
+    0% {
+        top: -20px;
+        opacity: 0;
+        transform: rotate(45deg) scale(0.2);
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        top: 110vh;
+        opacity: 0;
+        transform: rotate(45deg) scale(1.2);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.6rem; }
+    .btn { padding: 10px 20px; font-size: 1rem; }
+    .message-box { padding: 15px; }
+}
